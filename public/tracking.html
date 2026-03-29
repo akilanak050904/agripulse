@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AgroTech - Real-Time GPS Tracking</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d631b",
+                        "surface": "#f5fced",
+                        "surface-container-low": "#eff6e7",
+                        "on-surface": "#171d14"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { background-color: #f5fced; }
+        #map { height: 500px; width: 100%; border-radius: 1.5rem; z-index: 10; }
+        .blinking-dot {
+            width: 20px;
+            height: 20px;
+            background-color: #0d631b;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 10px rgba(13, 99, 27, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 99, 27, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(13, 99, 27, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 99, 27, 0); }
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface">
+
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f5fced] dark:bg-emerald-950/20 shadow-sm">
+<a href="index.html" class="flex items-center gap-2 text-[#171d14]">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+<span class="text-2xl font-black text-[#171d14] dark:text-emerald-50 font-headline tracking-tighter ml-2">AgroTech Tracking</span>
+</a>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-[#40493d] hover:bg-[#e9f0e1] transition-colors px-3 py-1 rounded-lg font-inter text-sm" href="index.html">Master Dashboard</a>
+</nav>
+<div class="flex items-center gap-2">
+<button id="cart-btn" class="p-2 rounded-full hover:bg-[#e9f0e1] transition-colors relative text-[#0d631b]">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span id="cart-count" class="absolute top-1 right-1 w-4 h-4 bg-error text-white text-[10px] flex items-center justify-center rounded-full opacity-0">0</span>
+</button>
+</div>
+</header>
+
+<main class="pt-24 p-8 max-w-6xl mx-auto min-h-screen">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1 space-y-6">
+            <h1 class="text-3xl font-black font-headline tracking-tight">Order #AG-4920</h1>
+            
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center gap-4">
+                <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center text-primary font-bold">
+                    <span class="material-symbols-outlined text-3xl">local_shipping</span>
+                </div>
+                <div>
+                    <h3 class="font-bold">Delivery Partner</h3>
+                    <p class="text-sm text-gray-500">Raju M. • +91 98765 43210</p>
+                </div>
+            </div>
+
+            <div class="bg-surface-container-low p-6 rounded-3xl">
+                <h3 class="font-bold mb-4 font-headline uppercase tracking-widest text-xs text-primary">Live Status</h3>
+                
+                <div class="relative pl-6 space-y-6 before:absolute before:inset-y-2 before:left-[11px] before:w-0.5 before:bg-primary/20">
+                    <div class="relative">
+                        <span class="absolute -left-[30px] top-1 w-4 h-4 bg-primary rounded-full border-2 border-white shadow-sm"></span>
+                        <p class="font-bold text-sm">Dispatched from Hub</p>
+                        <p class="text-xs text-gray-500">09:15 AM</p>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute -left-[30px] top-1 w-4 h-4 bg-primary rounded-full border-2 border-white shadow-sm ring-4 ring-primary/20"></span>
+                        <p class="font-bold text-sm text-primary">En Route to Farm</p>
+                        <p class="text-xs text-gray-500">ETA: 45 Minutes</p>
+                    </div>
+                    <div class="relative opacity-50">
+                        <span class="absolute -left-[30px] top-1 w-4 h-4 bg-white border-2 border-gray-300 rounded-full"></span>
+                        <p class="font-bold text-sm">Delivered</p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="alert('Simulation starting')" class="w-full bg-surface-container-high py-3 rounded-xl font-bold text-sm hover:bg-gray-200 transition-colors">Test GPS Move</button>
+        </div>
+
+        <div class="lg:col-span-2 relative">
+            <div id="map" class="shadow-xl"></div>
+            
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-[400] bg-white/90 backdrop-blur-md px-6 py-3 rounded-full shadow-lg border border-gray-100 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></span>
+                <span class="font-bold text-sm tracking-wide">LIVE GPS SYNCED</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Initialize map centered roughly on a mock agricultural region (e.g., Coimbatore)
+    const map = L.map('map').setView([11.0168, 76.9558], 12);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap - AgroTech GPS'
+    }).addTo(map);
+
+    // Custom Icon for Farmer/Destination
+    const farmIcon = L.divIcon({
+        html: `<span class="material-symbols-outlined text-4xl text-primary drop-shadow-md">home</span>`,
+        className: '', iconSize: [40, 40], iconAnchor: [20, 40]
+    });
+
+    // Custom pulse dot for the delivery truck
+    const vehicleIcon = L.divIcon({
+        className: 'blinking-dot', iconSize: [20, 20], iconAnchor: [10, 10]
+    });
+
+    // Destination Pin
+    L.marker([11.0500, 76.9800], {icon: farmIcon}).addTo(map).bindPopup("Your Farm");
+
+    // Vehicle Marker starting point
+    let currentLat = 10.9900;
+    let currentLng = 76.9200;
+    const vehicleMarker = L.marker([currentLat, currentLng], {icon: vehicleIcon}).addTo(map);
+    
+    // Auto-pan map to show both points
+    map.fitBounds([
+        [11.0500, 76.9800],
+        [currentLat, currentLng]
+    ], { padding: [50, 50] });
+
+    // Simulate GPS movement every 2 seconds by polling backend
+    setInterval(async () => {
+        try {
+            const response = await fetch('/api/tracking');
+            const data = await response.json();
+            
+            // Move marker to new coordinates
+            currentLat = data.lat;
+            currentLng = data.lng;
+            vehicleMarker.setLatLng([currentLat, currentLng]);
+            
+            // Optionally adjust bounds if vehicle goes out of view, but for demo it's fine
+        } catch (error) {
+            console.error("GPS Signal Lost", error);
+        }
+    }, 2000);
+
+</script>
+<script src="/js/app.js"></script>
+</body>
+</html>

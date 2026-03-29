@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AgroTech - Your Cart</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d631b",
+                        "secondary": "#7a5649",
+                        "tertiary": "#1f6223",
+                        "surface": "#f5fced",
+                        "on-surface": "#171d14",
+                        "on-surface-variant": "#40493d",
+                        "surface-container-low": "#eff6e7",
+                        "surface-container": "#e9f0e1",
+                        "surface-container-high": "#e3ebdc",
+                        "primary-container": "#2e7d32",
+                        "on-primary-container": "#cbffc2",
+                        "outline-variant": "#bfcaba"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { background-color: #f5fced; }
+    </style>
+</head>
+<body class="font-body text-on-surface">
+
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f5fced] dark:bg-emerald-950/20 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black text-[#171d14] font-headline tracking-tighter">AgroTech</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-3 py-1 rounded-lg font-inter text-sm" href="index.html">Master Dashboard</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-3 py-1 rounded-lg font-inter text-sm" href="rental.html">Machinery Rental</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-3 py-1 rounded-lg font-inter text-sm" href="store.html">Verified Store</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-[#e9f0e1] transition-colors relative text-[#0d631b]">
+<span class="material-symbols-outlined">translate</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#e9f0e1] transition-colors relative text-[#0d631b]">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button id="cart-btn" class="p-2 rounded-full bg-primary-container text-on-primary-container relative">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span id="cart-count" class="absolute -top-1 -right-1 w-4 h-4 bg-red-600 text-white text-[10px] rounded-full flex items-center justify-center font-bold">0</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden ml-2 shadow-inner">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/a/default-user=s120-c"/>
+</div>
+</div>
+</header>
+
+<aside class="fixed left-0 top-16 w-72 h-[calc(100vh-64px)] flex flex-col py-6 z-[60] bg-[#eff6e7] dark:bg-emerald-950 shadow-[12px_0_32px_rgba(27,109,36,0.06)] overflow-y-auto no-scrollbar hidden lg:flex">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-bold text-[#171d14] font-headline">AgroTech Super-App</h1>
+<p class="text-xs text-on-surface-variant opacity-70">Digital Agronomist v1.0</p>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="index.html">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="profile.html">
+<span class="material-symbols-outlined">landscape</span> Personal & Land
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="b2b.html">
+<span class="material-symbols-outlined">groups</span> B2B Cooperative
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="rental.html">
+<span class="material-symbols-outlined">agriculture</span> Machinery Rental
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="store.html">
+<span class="material-symbols-outlined">verified_user</span> Verified Store
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="livestock.html">
+<span class="material-symbols-outlined">pets</span> Livestock Hub
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="soil.html">
+<span class="material-symbols-outlined">psychology</span> Soil Intelligence
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="waste.html">
+<span class="material-symbols-outlined">recycling</span> Waste-to-Wealth
+</a>
+</div>
+<div class="mt-auto px-4 border-t border-outline-variant/10 pt-6">
+<div class="bg-primary-fixed text-on-primary-fixed px-4 py-2 rounded-lg text-xs font-bold mb-6 text-center">
+AADHAAR VERIFIED
+</div>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 p-3 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 rounded-xl font-label" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+</a>
+</div>
+</aside>
+
+<main class="lg:ml-72 pt-24 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-black font-headline tracking-tight mb-8">Your Cart</h1>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-4" id="cart-items-container">
+                <!-- Items injected via JS -->
+                <p class="text-on-surface-variant" id="empty-cart-msg">Your cart is empty.</p>
+            </div>
+            
+            <div class="bg-surface-container-low p-6 rounded-3xl h-fit border border-outline-variant/20">
+                <h3 class="text-xl font-bold font-headline mb-6">Order Summary</h3>
+                <div class="space-y-4 text-sm font-medium text-on-surface-variant border-b border-outline-variant/20 pb-4">
+                    <div class="flex justify-between">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal" class="font-bold text-on-surface">₹0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Tax (5%)</span>
+                        <span id="cart-tax" class="font-bold text-on-surface">₹0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Delivery</span>
+                        <span class="text-primary font-bold">FREE</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center py-4 text-lg">
+                    <span class="font-black font-headline">Total</span>
+                    <span id="cart-total" class="font-black font-headline text-primary">₹0.00</span>
+                </div>
+                <a href="payment.html" class="w-full mt-4 bg-gradient-to-r from-primary to-primary-container text-white py-4 rounded-xl font-bold text-center block hover:scale-[1.02] transition-all">
+                    Proceed to Checkout
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

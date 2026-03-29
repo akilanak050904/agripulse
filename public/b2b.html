@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroTech | B2B Cooperative &amp; Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#acf4a4",
+                        "primary": "#0d631b",
+                        "tertiary": "#1f6223",
+                        "secondary-fixed": "#ffdbcf",
+                        "tertiary-fixed-dim": "#91d78a",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#2e150b",
+                        "surface-bright": "#f5fced",
+                        "secondary-container": "#fdcdbc",
+                        "on-tertiary-fixed-variant": "#0c5216",
+                        "on-secondary-container": "#795548",
+                        "inverse-on-surface": "#ecf3e4",
+                        "outline": "#707a6c",
+                        "on-tertiary-container": "#c8ffbf",
+                        "on-surface": "#171d14",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#3a7b39",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e3ebdc",
+                        "secondary": "#7a5649",
+                        "inverse-primary": "#88d982",
+                        "surface-variant": "#dee5d6",
+                        "surface": "#f5fced",
+                        "outline-variant": "#bfcaba",
+                        "primary-fixed-dim": "#88d982",
+                        "surface-container": "#e9f0e1",
+                        "primary-container": "#2e7d32",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "background": "#f5fced",
+                        "surface-tint": "#1b6d24",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#ebbcac",
+                        "on-tertiary-fixed": "#002203",
+                        "on-surface-variant": "#40493d",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#eff6e7",
+                        "surface-dim": "#d5dcce",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#005312",
+                        "inverse-surface": "#2c3228",
+                        "surface-container-highest": "#dee5d6",
+                        "on-background": "#171d14",
+                        "primary-fixed": "#a3f69c",
+                        "on-secondary-fixed-variant": "#603f33",
+                        "on-primary-container": "#cbffc2",
+                        "on-primary-fixed": "#002204"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5fced;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#f5fced] dark:bg-emerald-950/20 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black text-[#171d14] dark:text-emerald-50 font-headline tracking-tighter">AgroTech</span>
+</div>
+<nav class="hidden md:flex gap-4 items-center">
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="index.html">Dashboard</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="profile.html">Profile</a>
+<a class="text-[#0d631b] font-bold border-b-2 border-[#0d631b] px-2 py-1 font-inter text-sm" href="b2b.html">B2B</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="rental.html">Rental</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="store.html">Store</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="livestock.html">Livestock</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="soil.html">Soil</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="waste.html">Waste</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-[#e9f0e1] transition-colors relative text-[#0d631b]">
+<span class="material-symbols-outlined">translate</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#e9f0e1] transition-colors relative text-[#0d631b]">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button id="cart-btn" class="p-2 rounded-full hover:bg-[#e9f0e1] transition-colors relative text-[#0d631b]">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span id="cart-count" class="absolute top-1 right-1 w-4 h-4 bg-error text-white text-[10px] flex items-center justify-center rounded-full opacity-0">0</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden ml-2 shadow-inner">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/a/default-user=s120-c"/>
+</div>
+</div>
+</header>
+<aside class="fixed left-0 top-16 w-72 h-[calc(100vh-64px)] flex flex-col py-6 z-[60] bg-[#eff6e7] dark:bg-emerald-950 shadow-[12px_0_32px_rgba(27,109,36,0.06)] overflow-y-auto no-scrollbar hidden lg:flex">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-bold text-[#171d14] font-headline">AgroTech Super-App</h1>
+<p class="text-xs text-on-surface-variant opacity-70">Digital Agronomist v1.0</p>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="index.html">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="profile.html">
+<span class="material-symbols-outlined">landscape</span> Personal & Land
+</a>
+<a class="flex items-center gap-4 bg-gradient-to-r from-[#0d631b] to-[#2e7d32] text-white rounded-xl mx-2 p-4 shadow-lg translate-x-1 duration-200 font-headline font-semibold" href="b2b.html">
+<span class="material-symbols-outlined">groups</span> B2B Cooperative
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="rental.html">
+<span class="material-symbols-outlined">agriculture</span> Machinery Rental
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="store.html">
+<span class="material-symbols-outlined">verified_user</span> Verified Store
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="livestock.html">
+<span class="material-symbols-outlined">pets</span> Livestock Hub
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="soil.html">
+<span class="material-symbols-outlined">psychology</span> Soil Intelligence
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="waste.html">
+<span class="material-symbols-outlined">recycling</span> Waste-to-Wealth
+</a>
+</div>
+<div class="mt-auto px-4 border-t border-outline-variant/10 pt-6">
+<div class="bg-primary-fixed text-on-primary-fixed px-4 py-2 rounded-lg text-xs font-bold mb-6 text-center">
+AADHAAR VERIFIED
+</div>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 p-3 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 rounded-xl font-label" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+</a>
+</div>
+</aside>
+<div class="px-4 mt-auto space-y-4">
+<div class="bg-secondary-container text-on-secondary-container p-4 rounded-xl text-center font-bold text-sm">
+                Aadhaar Verified
+            </div>
+<div class="pt-4 border-t border-outline-variant/10">
+<a class="flex items-center gap-4 text-[#40493d] px-4 py-2 hover:bg-[#dee5d6] rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-semibold">Settings</span>
+</a>
+<a class="flex items-center gap-4 text-[#40493d] px-4 py-2 hover:bg-[#dee5d6] rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="text-sm font-semibold">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-72 pt-20 px-8 pb-12">
+<!-- Impact Summary Hero -->
+<section class="mb-12 relative overflow-hidden rounded-[2rem] bg-surface-container-low p-8 lg:p-12">
+<div class="relative z-10 grid lg:grid-cols-2 gap-8 items-center">
+<div>
+<span class="inline-block px-4 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-bold text-xs uppercase tracking-wider mb-4">Market Insight</span>
+<h1 class="text-5xl lg:text-7xl font-extrabold font-headline leading-[0.9] tracking-tighter text-on-surface mb-6">
+                        Collective Power. <br/>Lower Costs.
+                    </h1>
+<p class="text-lg text-on-surface-variant max-w-md mb-8">Join over 12,000 farmers in our Virtual Cooperative to leverage bulk demand for premium inputs.</p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold rounded-xl shadow-lg active:scale-95 transition-all">Start Group Order</button>
+<button class="px-8 py-4 bg-surface-container-highest text-on-surface font-bold rounded-xl active:scale-95 transition-all">View Active Pools</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-card p-6 rounded-3xl border border-white/40 shadow-xl">
+<span class="text-sm font-bold text-primary block mb-2">Pool Savings YTD</span>
+<div class="text-4xl font-black font-headline text-on-surface">$4.2M</div>
+<p class="text-xs text-on-surface-variant mt-2">Aggregated community discount</p>
+</div>
+<div class="bg-primary p-6 rounded-3xl shadow-xl">
+<span class="text-sm font-bold text-primary-fixed block mb-2">Active Members</span>
+<div class="text-4xl font-black font-headline text-white">12.8k</div>
+<p class="text-xs text-primary-fixed-dim mt-2">+12% from last month</p>
+</div>
+<div class="col-span-2 relative h-48 rounded-3xl overflow-hidden group">
+<img alt="Farming community" class="w-full h-full object-cover grayscale-[0.2] transition-transform duration-700 group-hover:scale-105" data-alt="Group of diverse farmers standing together in a lush emerald green field at sunrise, high resolution aerial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA35C8ymopnphrGiYL0WJN6uxLZ3mNQrA3xyLiHV4nuZs1pdjP310hjojQ3pBg1ipdW3iI6HnLfC3xB6R0np-LgSN25qgsE8kAaAh6G5SlpY8Q2D7qnVqNKV2rmyq6MLLMFwJHheeYPjaQxETJUM6mCq_xC3Ym47TeXy7Wq68pqVfaXPmCF7NWqg9wTBXTTBGRuitYeaDmCQKiVg_9NX4PQXb-BdOyeGVTTmvu53Oka0lAdl4gqZpVEQjruCYYBjV6391RZsV5eAR5H"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+<p class="text-white font-bold">Community Buying Event</p>
+<p class="text-white/80 text-xs">Closing in 14 hours for Hybrid Paddy Seeds</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Organic shape background elements -->
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-tertiary-fixed/20 rounded-full blur-[100px]"></div>
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-primary-fixed/20 rounded-full blur-[80px]"></div>
+</section>
+<!-- Virtual Cooperative Section -->
+<section class="mb-16">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-3xl font-black font-headline tracking-tight text-on-surface">Virtual Cooperative Pools</h2>
+<p class="text-on-surface-variant">Aggregate demand with local groups to unlock tier-3 pricing.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 group">
+                    View all pools <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Pool Card 1 -->
+<div class="bg-surface-container-low rounded-3xl p-6 border border-transparent hover:border-primary/20 transition-all flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-tertiary uppercase tracking-widest mb-1">Fertilizer Pool</span>
+<h3 class="text-xl font-bold">Bio-Phosphate Cluster</h3>
+</div>
+<div class="bg-tertiary-fixed px-3 py-1 rounded-full text-[10px] font-black text-on-tertiary-fixed-variant">88% FULL</div>
+</div>
+<div class="mb-6 space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Target Quantity</span>
+<span class="font-bold">5,000 MT</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[88%]"></div>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Current Price</span>
+<span class="text-primary font-black">$420 / MT</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-slate-300"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-slate-400"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-slate-500"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-primary text-white text-[10px] flex items-center justify-center font-bold">+140</div>
+</div>
+<div class="flex flex-col md:flex-row gap-2">
+    <button class="join-pool-btn bg-primary text-white px-5 py-2 rounded-xl text-sm font-bold active:scale-95 transition-all" data-pool-id="bio-phosphate" data-pool-name="Bio-Phosphate Cluster">Join Pool</button>
+    <button class="view-group-btn border border-primary text-primary px-5 py-2 rounded-xl text-sm font-bold hover:bg-primary/5 transition-all" data-group-id="coimbatore-west">View Group</button>
+</div>
+
+</div>
+</div>
+<!-- Pool Card 2 -->
+<div class="bg-surface-container-low rounded-3xl p-6 border border-transparent hover:border-primary/20 transition-all flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest mb-1">Seed Pool</span>
+<h3 class="text-xl font-bold">F1 Hybrid Corn (V4)</h3>
+</div>
+<div class="bg-secondary-fixed px-3 py-1 rounded-full text-[10px] font-black text-on-secondary-fixed-variant">ACTIVE</div>
+</div>
+<div class="mb-6 space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Target Quantity</span>
+<span class="font-bold">2,500 Bags</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-[45%]"></div>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Price Drop At</span>
+<span class="text-secondary font-black">1,500 Bags</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-slate-200"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-slate-300"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-primary text-white text-[10px] flex items-center justify-center font-bold">+42</div>
+</div>
+<div class="flex flex-col md:flex-row gap-2">
+    <button class="join-pool-btn bg-primary text-white px-5 py-2 rounded-xl text-sm font-bold active:scale-95 transition-all" data-pool-id="bio-phosphate" data-pool-name="Bio-Phosphate Cluster">Join Pool</button>
+    <button class="view-group-btn border border-primary text-primary px-5 py-2 rounded-xl text-sm font-bold hover:bg-primary/5 transition-all" data-group-id="coimbatore-west">View Group</button>
+</div>
+
+</div>
+</div>
+<!-- Pool Card 3 (Empty State Invite) -->
+<div class="bg-transparent border-2 border-dashed border-outline-variant rounded-3xl p-6 flex flex-col items-center justify-center text-center group cursor-pointer hover:bg-surface-container-low transition-all">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="add_circle">add_circle</span>
+</div>
+<h3 class="font-bold mb-1">Start New Local Pool</h3>
+<p class="text-xs text-on-surface-variant">Form a buying group with your village neighbors</p>
+</div>
+</div>
+</section>
+<!-- B2B Marketplace Grid -->
+<section>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<h2 class="text-3xl font-black font-headline tracking-tight text-on-surface">Bulk Sourcing Marketplace</h2>
+<div class="flex gap-2 bg-surface-container rounded-2xl p-1 overflow-x-auto whitespace-nowrap">
+<button class="px-6 py-2 bg-white rounded-xl shadow-sm text-sm font-bold">All Products</button>
+<button class="px-6 py-2 text-on-surface-variant text-sm font-semibold hover:bg-white/50 rounded-xl transition-all">Hybrid Seeds</button>
+<button class="px-6 py-2 text-on-surface-variant text-sm font-semibold hover:bg-white/50 rounded-xl transition-all">Bio-Fertilizers</button>
+<button class="px-6 py-2 text-on-surface-variant text-sm font-semibold hover:bg-white/50 rounded-xl transition-all">Tools</button>
+</div>
+</div>
+<div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Product: Carrot (Special Case) -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-outline-variant/20 flex flex-col">
+    <div class="relative h-48 mb-4 rounded-2xl overflow-hidden">
+        <img alt="Premium Carrots" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMNnIdW5oR5Y5-n5u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9u"/>
+        <div class="absolute top-3 left-3">
+            <span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-1 rounded-lg">Fresh Produce</span>
+        </div>
+    </div>
+    <div class="flex flex-col flex-1">
+        <h4 class="font-bold text-lg mb-1">Premium Orange Carrots</h4>
+        <p class="text-[10px] text-on-surface-variant font-bold uppercase mb-4">₹35/kg Bulk Rate</p>
+        <button class="add-to-cart-btn w-full py-3 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-all" data-id="101" data-name="Premium Carrots" data-price="0.45">
+            <span class="material-symbols-outlined">shopping_cart</span> Bulk Order
+        </button>
+    </div>
+</div>
+<!-- Product: Tomato -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-outline-variant/20 flex flex-col">
+    <div class="relative h-48 mb-4 rounded-2xl overflow-hidden">
+        <img alt="Hybrid Tomatoes" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMNnIdW5oR5Y5-n5u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9uK7R7u9u"/>
+    </div>
+    <div class="flex flex-col flex-1">
+        <h4 class="font-bold text-lg mb-1">Hybrid Red Tomatoes</h4>
+        <p class="text-[10px] text-on-surface-variant font-bold uppercase mb-4">₹28/kg Bulk Rate</p>
+        <button class="add-to-cart-btn w-full py-3 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-all" data-id="102" data-name="Hybrid Red Tomatoes" data-price="0.35">
+            <span class="material-symbols-outlined">shopping_cart</span> Bulk Order
+        </button>
+    </div>
+</div>
+<!-- Original Product Card 1 -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-outline-variant/20 flex flex-col">
+<div class="relative h-48 mb-4 rounded-2xl overflow-hidden">
+<img alt="Organic Bio-Fertilizer" class="w-full h-full object-cover" data-alt="Close-up of premium dark organic bio-fertilizer granules with a focus on texture and earthy colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVPxG0haKWEA3LoliAbgrJRrIBlj3A-5dHtzuySGxKAXM0HdJ_Rvc3tKnj-KwtnhdIRphicRjb9vVunUEx9jL9UGdHuGNGzJ5CzXkbn76yvaW1WYmxha44Jwegmc42qj3Y4ePsxGLCGaBjsaOSM_cdd7CQCQz882WAGk34vJdTWc15qtZZMPV-atbXXkPfXlRd7HLOAy2VKG4mcR_dSHRB8mIWf2uzIHHZjpIectfgI99NWoEnmYdkRt1CI6VZJmGVfNHc9GMnsLvp"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span> Verified Supplier
+                            </span>
+</div>
+</div>
+<div class="flex flex-col flex-1 px-1">
+<h4 class="font-bold text-lg leading-tight mb-1">Agro-Max Bio-Fertilizer</h4>
+<p class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="store">store</span> EcoHarvest Solutions Ltd.
+                        </p>
+<div class="bg-surface-container-low rounded-xl p-3 mb-4">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase mb-2">Tiered Bulk Pricing</p>
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs">10 - 50 Tons</span>
+<span class="font-bold text-sm">$380/t</span>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/20 pt-1 mt-1">
+<span class="text-xs font-bold text-primary">50+ Tons (Best Value)</span>
+<span class="font-black text-primary text-sm">$325/t</span>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-surface-container-highest hover:bg-primary hover:text-white transition-all rounded-xl font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="shopping_cart">shopping_cart</span>
+                            Bulk Order
+                        </button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-outline-variant/20 flex flex-col">
+<div class="relative h-48 mb-4 rounded-2xl overflow-hidden">
+<img alt="Hybrid Seed Stock" class="w-full h-full object-cover" data-alt="Detailed close up of vibrant corn seeds in a high-tech laboratory environment with clinical blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMcwXDftBYd_7L5GhP3u6L3cZCL2_b6AWw-WX6BcZV3WH5DdMc1ZVvLCLoEOeN1SRW1eqjNPOWBkY5yKewKymVDSAlEgOPbahzEFtlVU_O8qIST3TJ33KRQAVy8B0bZKIIupHWWq87Y0A6j24SHHCznTM9RTYNZN24UhUJ82-Xx8EQJ2w07JWPHExDj45oC73d8VppopqzNHPfVDz6ZniDmErXgrj6vNMhzd92XaASmv2koXkceITsji0K33frKTyMgw-CxQBTka73"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span> Verified Supplier
+                            </span>
+</div>
+</div>
+<div class="flex flex-col flex-1 px-1">
+<h4 class="font-bold text-lg leading-tight mb-1">Titan F1 Hybrid Maize</h4>
+<p class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="store">store</span> Global Genetics Corp.
+                        </p>
+<div class="bg-surface-container-low rounded-xl p-3 mb-4">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase mb-2">Tiered Bulk Pricing</p>
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs">100 - 500 Bags</span>
+<span class="font-bold text-sm">$45/bag</span>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/20 pt-1 mt-1">
+<span class="text-xs font-bold text-primary">500+ Bags</span>
+<span class="font-black text-primary text-sm">$38/bag</span>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-surface-container-highest hover:bg-primary hover:text-white transition-all rounded-xl font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="shopping_cart">shopping_cart</span>
+                            Bulk Order
+                        </button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-outline-variant/20 flex flex-col">
+<div class="relative h-48 mb-4 rounded-2xl overflow-hidden">
+<img alt="Soil Conditioner" class="w-full h-full object-cover" data-alt="Modern translucent container of specialized agricultural soil conditioner standing on a rustic wooden bench in a garden" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkRpAIR1rgh-kpyJYkWa_JxxsPg9r9RDWaVbU-cgblDp_IpJxtG7YlRz_JZeGbbNilFLayba5B75iQAEQuI7NZS7vqx7U96U9fSt0Kx7KSRuZrXgvbb__6vkeHADl6FgPw9PGAvNBzH5DwiX3GwKb3mVRotL8Xj8sVqvnp4OlbVkmULDUk3JCcQU9Ip3-B0nFK_SwbKFO98X-1zQ-75zX6KCmfNjsR7079Lj68HwBD9gn8ICL9W7zQr4TTki1bmp5I8z04l-5neWXg"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span> Verified Supplier
+                            </span>
+</div>
+</div>
+<div class="flex flex-col flex-1 px-1">
+<h4 class="font-bold text-lg leading-tight mb-1">Terra-Fix Soil Health</h4>
+<p class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="store">store</span> Root Dynamics
+                        </p>
+<div class="bg-surface-container-low rounded-xl p-3 mb-4">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase mb-2">Tiered Bulk Pricing</p>
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs">20 - 100 Units</span>
+<span class="font-bold text-sm">$115/u</span>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/20 pt-1 mt-1">
+<span class="text-xs font-bold text-primary">100+ Units</span>
+<span class="font-black text-primary text-sm">$89/u</span>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-surface-container-highest hover:bg-primary hover:text-white transition-all rounded-xl font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="shopping_cart">shopping_cart</span>
+                            Bulk Order
+                        </button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-outline-variant/20 flex flex-col">
+<div class="relative h-48 mb-4 rounded-2xl overflow-hidden">
+<img alt="Rice Seeds" class="w-full h-full object-cover" data-alt="Extreme macro shot of high-quality golden rice grains with beautiful warm lighting and sharp details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe970jUk6L1JEeuQbG_E7Eb9rR9I44LFtlB1NnfuNco9IITjceNWLGxb2_g2VcjwOT7lHxUQuBbawovfhU2Pse1bwFaIu7peAP1hXNjEhJqk0I9B2E8U0sLQbOjS5GmLNbOADYqI4W1DcAmcTAqoQBflhqvCfmvo356blaLsBDkhszFDm8VMAV5NKudGDC7SqTLlhBEbM38DUVQ_FXLRSAvJ91KRqrTTF-3f8jls2gDg4q771xlhg9FfDAbn8-eNnITRCMe4KvVPg-"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span> Verified Supplier
+                            </span>
+</div>
+</div>
+<div class="flex flex-col flex-1 px-1">
+<h4 class="font-bold text-lg leading-tight mb-1">Basmati Gold Seeds</h4>
+<p class="text-xs text-on-surface-variant mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="store">store</span> Heritage Purity Grains
+                        </p>
+<div class="bg-surface-container-low rounded-xl p-3 mb-4">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase mb-2">Tiered Bulk Pricing</p>
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs">50 - 200 Kg</span>
+<span class="font-bold text-sm">$12/kg</span>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/20 pt-1 mt-1">
+<span class="text-xs font-bold text-primary">200+ Kg</span>
+<span class="font-black text-primary text-sm">$9/kg</span>
+</div>
+</div>
+<button class="mt-auto w-full py-3 bg-surface-container-highest hover:bg-primary hover:text-white transition-all rounded-xl font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="shopping_cart">shopping_cart</span>
+                            Bulk Order
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Modal Structure -->
+<div id="b2b-modal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm modal-close"></div>
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-surface-container-lowest rounded-[2rem] shadow-2xl overflow-hidden p-8 animate-in fade-in zoom-in duration-300">
+        <div id="modal-content" class="space-y-6">
+            <!-- Dynamic Content Injected Here -->
+        </div>
+        <button class="modal-close absolute top-6 right-6 p-2 hover:bg-surface-container rounded-full">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body></html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroTech Machinery Rental Hub</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed": "#acf4a4",
+              "primary": "#0d631b",
+              "tertiary": "#1f6223",
+              "secondary-fixed": "#ffdbcf",
+              "tertiary-fixed-dim": "#91d78a",
+              "error": "#ba1a1a",
+              "on-secondary-fixed": "#2e150b",
+              "surface-bright": "#f5fced",
+              "secondary-container": "#fdcdbc",
+              "on-tertiary-fixed-variant": "#0c5216",
+              "on-secondary-container": "#795548",
+              "inverse-on-surface": "#ecf3e4",
+              "outline": "#707a6c",
+              "on-tertiary-container": "#c8ffbf",
+              "on-surface": "#171d14",
+              "on-error": "#ffffff",
+              "tertiary-container": "#3a7b39",
+              "error-container": "#ffdad6",
+              "surface-container-high": "#e3ebdc",
+              "secondary": "#7a5649",
+              "inverse-primary": "#88d982",
+              "surface-variant": "#dee5d6",
+              "surface": "#f5fced",
+              "outline-variant": "#bfcaba",
+              "primary-fixed-dim": "#88d982",
+              "surface-container": "#e9f0e1",
+              "primary-container": "#2e7d32",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary": "#ffffff",
+              "background": "#f5fced",
+              "surface-tint": "#1b6d24",
+              "on-primary": "#ffffff",
+              "secondary-fixed-dim": "#ebbcac",
+              "on-tertiary-fixed": "#002203",
+              "on-surface-variant": "#40493d",
+              "on-error-container": "#93000a",
+              "surface-container-low": "#eff6e7",
+              "surface-dim": "#d5dcce",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed-variant": "#005312",
+              "inverse-surface": "#2c3228",
+              "surface-container-highest": "#dee5d6",
+              "on-background": "#171d14",
+              "primary-fixed": "#a3f69c",
+              "on-secondary-fixed-variant": "#603f33",
+              "on-primary-container": "#cbffc2",
+              "on-primary-fixed": "#002204"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+      }
+      .primary-gradient {
+        background: linear-gradient(135deg, #0d631b 0%, #2e7d32 100%);
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#f5fced] dark:bg-emerald-950/20 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black text-[#171d14] dark:text-emerald-50 font-headline tracking-tighter">AgroTech</span>
+</div>
+<nav class="hidden md:flex gap-4 items-center">
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="index.html">Dashboard</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="profile.html">Profile</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="b2b.html">B2B</a>
+<a class="text-[#0d631b] font-bold border-b-2 border-[#0d631b] px-2 py-1 font-inter text-sm" href="rental.html">Rental</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="store.html">Store</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="livestock.html">Livestock</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="soil.html">Soil</a>
+<a class="text-[#40493d] dark:text-emerald-200/70 hover:bg-[#e9f0e1] dark:hover:bg-emerald-800/50 transition-colors px-2 py-1 rounded-lg font-inter text-sm" href="waste.html">Waste</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-[#e9f0e1] transition-colors relative text-[#0d631b]">
+<span class="material-symbols-outlined">translate</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#e9f0e1] transition-colors relative text-[#0d631b]">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button id="cart-btn" class="p-2 rounded-full hover:bg-[#e9f0e1] transition-colors relative text-[#0d631b]">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span id="cart-count" class="absolute top-1 right-1 w-4 h-4 bg-error text-white text-[10px] flex items-center justify-center rounded-full opacity-0">0</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden ml-2 shadow-inner">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/a/default-user=s120-c"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 w-72 h-[calc(100vh-64px)] flex flex-col py-6 z-[60] bg-[#eff6e7] dark:bg-emerald-950 shadow-[12px_0_32px_rgba(27,109,36,0.06)] overflow-y-auto no-scrollbar hidden lg:flex">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-bold text-[#171d14] font-headline">AgroTech Super-App</h1>
+<p class="text-xs text-on-surface-variant opacity-70">Digital Agronomist v1.0</p>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="index.html">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="profile.html">
+<span class="material-symbols-outlined">landscape</span> Personal & Land
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="b2b.html">
+<span class="material-symbols-outlined">groups</span> B2B Cooperative
+</a>
+<a class="flex items-center gap-4 bg-gradient-to-r from-[#0d631b] to-[#2e7d32] text-white rounded-xl mx-2 p-4 shadow-lg translate-x-1 duration-200 font-headline font-semibold" href="rental.html">
+<span class="material-symbols-outlined">agriculture</span> Machinery Rental
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="store.html">
+<span class="material-symbols-outlined">verified_user</span> Verified Store
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="livestock.html">
+<span class="material-symbols-outlined">pets</span> Livestock Hub
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="soil.html">
+<span class="material-symbols-outlined">psychology</span> Soil Intelligence
+</a>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 mx-2 p-4 rounded-xl transition-all font-headline font-semibold" href="waste.html">
+<span class="material-symbols-outlined">recycling</span> Waste-to-Wealth
+</a>
+</div>
+<div class="mt-auto px-4 border-t border-outline-variant/10 pt-6">
+<div class="bg-primary-fixed text-on-primary-fixed px-4 py-2 rounded-lg text-xs font-bold mb-6 text-center">
+AADHAAR VERIFIED
+</div>
+<a class="flex items-center gap-4 text-[#40493d] dark:text-emerald-100/80 p-3 hover:bg-[#dee5d6] dark:hover:bg-emerald-800/40 rounded-xl font-label" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 pt-16 min-h-screen bg-surface">
+<div class="flex h-[calc(100vh-64px)] overflow-hidden">
+<!-- Sidebar Filters -->
+<section class="w-80 shrink-0 bg-surface-container-low p-8 overflow-y-auto hidden lg:block border-r border-outline-variant/10">
+<h3 class="font-headline font-bold text-xl mb-8">Refine Search</h3>
+<div class="space-y-10">
+<!-- Equipment Type -->
+<div class="space-y-4">
+<label class="font-headline font-semibold text-sm uppercase tracking-wider text-on-surface-variant">Equipment Type</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input checked="" class="rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body text-sm">Tractors</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body text-sm">Harvesters</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body text-sm">Plows &amp; Tillage</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body text-sm">Seeders</span>
+</label>
+</div>
+</div>
+<!-- Price Range -->
+<div class="space-y-4">
+<label class="font-headline font-semibold text-sm uppercase tracking-wider text-on-surface-variant">Price Range (Hourly)</label>
+<input class="w-full accent-primary" max="5000" min="500" step="100" type="range"/>
+<div class="flex justify-between text-xs font-medium">
+<span>₹500</span>
+<span>₹5000+</span>
+</div>
+</div>
+<!-- Status -->
+<div class="space-y-4">
+<label class="font-headline font-semibold text-sm uppercase tracking-wider text-on-surface-variant">Features</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold">GPS Active</span>
+<span class="px-4 py-2 rounded-full bg-surface-container-highest text-on-surface-variant text-xs font-bold">4WD</span>
+<span class="px-4 py-2 rounded-full bg-surface-container-highest text-on-surface-variant text-xs font-bold">AC Cabin</span>
+</div>
+</div>
+</div>
+<div class="mt-12">
+<button class="w-full bg-surface-container-highest text-on-surface font-bold py-4 rounded-xl hover:bg-outline-variant transition-all">Clear All</button>
+</div>
+</section>
+<!-- Map & Listings Area -->
+<section class="flex-1 min-w-0 flex flex-col relative">
+<!-- Map Header Overlay -->
+<div class="absolute top-6 left-6 right-6 z-10 flex gap-4">
+<div class="flex-1 glass-card p-4 rounded-2xl shadow-lg flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body italic" placeholder="Search by village or machinery model..." type="text"/>
+</div>
+<button class="glass-card px-8 rounded-2xl shadow-lg font-headline font-bold text-primary flex items-center gap-2 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+                        List Your Tools
+                    </button>
+</div>
+<!-- GPS Map Integration -->
+<div class="flex-1 w-full bg-surface-container overflow-hidden relative">
+<div class="absolute inset-0 grayscale opacity-40 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&amp;w=2074&amp;auto=format&amp;fit=crop')]" data-alt="Stylized overhead satellite view of green farmland plots and rural roads for map background texture" style="background-size: cover; background-position: center;"></div>
+<!-- Marker 1: John Deere -->
+<div class="absolute top-[35%] left-[42%] group cursor-pointer z-20">
+<div class="bg-primary text-white p-3 rounded-full shadow-2xl scale-110 border-4 border-white animate-bounce">
+<span class="material-symbols-outlined">agriculture</span>
+</div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+<div class="glass-card p-3 rounded-xl shadow-xl border border-white/40">
+<p class="text-xs font-bold font-headline">John Deere 8R</p>
+<p class="text-[10px] text-primary">₹1,200/hr • 0.8km away</p>
+</div>
+</div>
+</div>
+<!-- Marker 2: Case IH -->
+<div class="absolute top-[55%] left-[65%] group cursor-pointer z-20">
+<div class="bg-tertiary text-white p-3 rounded-full shadow-2xl border-4 border-white">
+<span class="material-symbols-outlined">agriculture</span>
+</div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="glass-card p-3 rounded-xl shadow-xl border border-white/40">
+<p class="text-xs font-bold font-headline">Case IH Magnum</p>
+<p class="text-[10px] text-tertiary">₹1,550/hr • 2.4km away</p>
+</div>
+</div>
+</div>
+<!-- Map Legend / Controls -->
+<div class="absolute bottom-32 right-6 space-y-2">
+<button class="w-12 h-12 glass-card rounded-full shadow-lg flex items-center justify-center text-on-surface hover:bg-white"><span class="material-symbols-outlined">my_location</span></button>
+<button class="w-12 h-12 glass-card rounded-full shadow-lg flex items-center justify-center text-on-surface hover:bg-white"><span class="material-symbols-outlined">zoom_in</span></button>
+<button class="w-12 h-12 glass-card rounded-full shadow-lg flex items-center justify-center text-on-surface hover:bg-white"><span class="material-symbols-outlined">zoom_out</span></button>
+</div>
+</div>
+<!-- Horizontal Listings Bento -->
+<div class="h-64 bg-surface px-8 py-6 flex gap-6 overflow-x-auto no-scrollbar items-center">
+<!-- Card 1 -->
+<div class="min-w-[420px] h-full bg-surface-container-low rounded-2xl flex overflow-hidden hover:shadow-2xl transition-all group">
+<div class="w-2/5 relative">
+<img class="w-full h-full object-cover" data-alt="Powerful modern green John Deere 8R tractor parked in a sunlit wheat field at dawn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwa2cAX_y5fBI8ptDbQnNTn03ng5O11eAnVASPPrwouBOCgny4toMYlCJ9RWeHjNttkYAwuy_aXADOzDaJidViIM6WlBLNHwF_rf2JCfHSvUl3oSac0-cC2jfiqlxyC_sX62Vpx_vg2-MKZURo_sY_moXBNkBxypjn-JeJughDR9zI0pErNRpwfQeu68bEce7SCU5pp9uAN2t0oXpA8_lfoAhZcvt1lN0LtW9SlNI30S1sxK8J9WiAfjGZEPnKgC9kHXDEwKeTepjX"/>
+<div class="absolute top-2 left-2 px-2 py-1 glass-card rounded-md text-[10px] font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                                Verified
+                            </div>
+</div>
+<div class="w-3/5 p-5 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline font-bold text-lg leading-tight">John Deere 8R (2023)</h4>
+<span class="text-xs font-bold text-on-surface-variant">₹1,200/hr</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-sm text-outline">location_on</span>
+<span class="text-xs text-on-surface-variant">800m • Punjab Fields</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="rent-now-btn flex-1 primary-gradient text-white py-3 rounded-xl font-bold text-sm hover:scale-[1.02] active:scale-95 transition-all" data-name="John Deere 8R" data-price="1200">Rent Now</button>
+<button class="w-12 h-12 flex items-center justify-center border-2 border-outline-variant rounded-xl text-outline hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[420px] h-full bg-surface-container-low rounded-2xl flex overflow-hidden hover:shadow-2xl transition-all">
+<div class="w-2/5 relative">
+<img class="w-full h-full object-cover" data-alt="Red high-tech Case IH harvester working in a vast golden cornfield with dramatic cloudscape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYXgJDk4sewR1yCBaTZntFVG-xAdjPGglpVB80GCg59Q9qXu41BmTNT6SWKuwknsv8EzZx2jooVAEzT9YeVWkgzr-WmcedABoOr8Ngi69YjoOjYB9g4tQnK46HOSrLG5xTjgBqXvth4OLZyhnPqqUEF0oYlkR2g1aP2bW0Dex3tZah5clcFhr7biyFCZRrxLeTKja_9p9nCh4dKwDnxere9QF0S-gBHuXDQJBJhLVGrUb3v_tUlgz5Me7-xTBNPBM6RXQPm76pBXE4"/>
+</div>
+<div class="w-3/5 p-5 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline font-bold text-lg leading-tight">Case IH Axial-Flow</h4>
+<span class="text-xs font-bold text-on-surface-variant">₹2,800/hr</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-sm text-outline">location_on</span>
+<span class="text-xs text-on-surface-variant">12km • Haryana Hub</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="rent-now-btn flex-1 primary-gradient text-white py-3 rounded-xl font-bold text-sm hover:scale-[1.02] transition-all" data-name="Case IH Axial-Flow" data-price="2800">Rent Now</button>
+<button class="w-12 h-12 flex items-center justify-center border-2 border-outline-variant rounded-xl text-outline hover:border-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[420px] h-full bg-surface-container-low rounded-2xl flex overflow-hidden hover:shadow-2xl transition-all">
+<div class="w-2/5 relative">
+<img class="w-full h-full object-cover" data-alt="Blue New Holland tractor with industrial plough attachment in a furrowed dark soil field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3lYbOKyyg9TTU4MedLsMJkrtcjglSDu64KjDcyabmnDxY1VD5IP4qvoqwSlLuNSpH3cKGU8WzLXHciAcR-Ko1YdxrCocw8GSiINGEU9qDrHVSgPMIOSXTBN0UAjnaVuQHuUliG3AQybTeqykh3VXoFWxbN7eeRuTRLY_FBcr-Cqxz-WgTktTU-2IZAHOxFyZ8JnIZVf8Zsao5UMPg_CE9p2ZTKcMd8Yf8U1JBno4RZ2tyZWTHfEnGW90KTpuGd4hMQSVVAAEa5fg8"/>
+</div>
+<div class="w-3/5 p-5 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline font-bold text-lg leading-tight">New Holland T6</h4>
+<span class="text-xs font-bold text-on-surface-variant">₹950/hr</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-sm text-outline">location_on</span>
+<span class="text-xs text-on-surface-variant">3.5km • Local Co-op</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="rent-now-btn flex-1 primary-gradient text-white py-3 rounded-xl font-bold text-sm hover:scale-[1.02] transition-all" data-name="New Holland T6" data-price="950">Rent Now</button>
+<button class="w-12 h-12 flex items-center justify-center border-2 border-outline-variant rounded-xl text-outline hover:border-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual FAB - Only for specific dashboard views, here used for Quick Booking -->
+<div class="fixed bottom-8 right-8 z-[70] hidden md:block">
+<button class="primary-gradient text-white flex items-center gap-4 px-8 py-5 rounded-3xl shadow-2xl hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl">agriculture</span>
+<span class="font-headline font-bold tracking-tight">Quick Request</span>
+</button>
+</div>
+<script src="/js/app.js"></script>
+</body></html>
